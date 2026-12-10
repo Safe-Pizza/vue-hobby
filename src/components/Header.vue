@@ -14,5 +14,7 @@ import MainNav from './MainNav.vue';
 <style scoped>
 .container {
     display: flex;
+    justify-content: space-between;
+    padding: 2em;
 }
 </style>
