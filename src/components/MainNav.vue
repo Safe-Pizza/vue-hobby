@@ -39,4 +39,24 @@ a {
     color: #15F5BA;
     font-size: 1.8rem;
 }
+
+a:hover {
+    color:#15f5b9bc;
+}
+
+a:active {
+    color: #0f916e;
+}
+
+.router-link-active {
+    border-bottom: 1px solid #15F5BA;
+}
+
+@media screen and (max-width: 750px) {
+    ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
 </style>
