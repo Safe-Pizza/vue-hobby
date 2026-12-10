@@ -9,10 +9,10 @@ import { RouterLink } from 'vue-router';
                 <RouterLink to="/">Start</RouterLink>
             </li>
             <li>
-                <RouterLink to="#">Meny2</RouterLink>
+                <RouterLink to="/spel">Spel</RouterLink>
             </li>
             <li>
-                <RouterLink to="#">Meny3</RouterLink>
+                <RouterLink to="/info">Info</RouterLink>
             </li>
         </ul>
     </nav>

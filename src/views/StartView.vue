@@ -3,5 +3,5 @@
 </script>
 
 <template>
-<h1>Hobbys</h1>
+<h2>Min hobby</h2>
 </template>

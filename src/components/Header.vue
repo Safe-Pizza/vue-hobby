@@ -5,8 +5,14 @@ import MainNav from './MainNav.vue';
 <template>
     <header>
         <div class="container">
-            <h1>Hooby</h1>
+            <h1>Hobby</h1>
             <MainNav />
         </div>
     </header>
 </template>
+
+<style scoped>
+.container {
+    display: flex;
+}
+</style>

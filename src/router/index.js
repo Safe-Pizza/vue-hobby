@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import StartView from '../views/StartView.vue'
+import SpelView from '@/views/SpelView.vue'
+import InfoView from '@/views/InfoView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -9,6 +11,16 @@ const router = createRouter({
       name: 'start',
       component: StartView,
     },
+    {
+      path: '/spel',
+      name: 'spel',
+      component: SpelView,
+    },
+    {
+      path: '/info',
+      name: 'info',
+      component: InfoView,
+    }
   ],
 })
 
