@@ -36,20 +36,20 @@ a {
     text-decoration: none;
     padding: 1em;
     text-align: center;
-    color: #15F5BA;
+    color: var(--accent-primary);
     font-size: 1.8rem;
 }
 
 a:hover {
-    color:#15f5b9bc;
+    color: var(--accent-primary-hover);
 }
 
 a:active {
-    color: #0f916e;
+    color: var(--accent-primary-hover);
 }
 
 .router-link-active {
-    border-bottom: 1px solid #15F5BA;
+    border-bottom: 1px solid var(--accent-primary);
 }
 
 @media screen and (max-width: 750px) {

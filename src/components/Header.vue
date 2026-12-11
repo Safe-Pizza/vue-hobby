@@ -1,15 +1,13 @@
 <script setup>
 import MainNav from './MainNav.vue';
+import TopBanner from './TopBanner.vue';
 </script>
 
 <template>
     <header>
+        <TopBanner />
         <div class="container">
-            <h1>Hobby</h1>
             <MainNav />
-        </div>
-        <div class="banner">
-            <img src="../assets/images/banner.svg">
         </div>
     </header>
 </template>
@@ -17,16 +15,8 @@ import MainNav from './MainNav.vue';
 <style scoped>
 .container {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     padding: 2em;
-}
-
-.banner {
-    max-width: 100%;
-}
-
-.banner img {
-    width: 100%;
 }
 
 @media screen and (max-width: 750px) {
