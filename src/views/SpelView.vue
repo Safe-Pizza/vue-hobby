@@ -1,6 +1,13 @@
+<script setup lang="ts">
+import Button from '@/components/Button.vue';
+
+</script>
+
 <template>
     <div class="container">
         <h2>Spel</h2>
+        <p>Lite text om spel</p>
+        
     </div>
 </template>
 

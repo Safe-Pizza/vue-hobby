@@ -4,7 +4,7 @@
 
 <template>
     <div class="banner">
-        <img src="../assets/images/banner.webp">
+        <img src="../assets/images/banner.webp" alt="">
         <div class="banner-text">
             <h1>Hobby</h1>
         </div>
