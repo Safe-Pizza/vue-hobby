@@ -1,4 +1,5 @@
 <script setup>
+import TableGames from '@/components/TableGames.vue';
 import { fetchGames, createGame, deleteGame } from '@/services/api';
 import { ref, onMounted } from 'vue';
 
@@ -13,7 +14,7 @@ async function loadData() {
     try {
         loading.value = true;
         games.value = await fetchGames();
-        console.log('4');
+        console.log(games.value);
 
     } catch (e) {
         console.error('5 fel' + e);
@@ -39,7 +40,7 @@ onMounted(loadData);
             <h3>Mina spel</h3>
             <p v-if="loading">Laddar spelen...</p>
             <p v-else-if="error">{{ error }}</p>
-            <table v-else>Formuläret</table>
+            <TableGames v-else :games="games" />
         </section>
 
     </div>
