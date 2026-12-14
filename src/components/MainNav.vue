@@ -1,9 +1,22 @@
 <script setup>
 import { RouterLink } from 'vue-router';
+
+import { ref } from 'vue'
+
+const menuOpen = ref(false)
+
+function toggleNav() {
+    menuOpen.value = !menuOpen.value
+}
 </script>
 
 <template>
-    <nav>
+    <div class="hamburger" @click="toggleNav">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+    <nav :class="{ open: menuOpen}">
         <ul>
             <li>
                 <RouterLink to="/">Start</RouterLink>
@@ -52,11 +65,36 @@ a:active {
     border-bottom: 1px solid var(--accent-primary);
 }
 
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
 @media screen and (max-width: 750px) {
     ul {
         display: flex;
         flex-direction: column;
         align-items: center;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .bar {
+        width: 35px;
+        height: 5px;
+        border-radius: 5px;
+        background-color: white;
+        margin: 6px 0;
+    }
+
+    nav {
+        display: none;
+    }
+
+    nav.open {
+        display: block;
     }
 }
 </style>

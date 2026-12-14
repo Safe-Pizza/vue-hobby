@@ -61,3 +61,26 @@ h3 {
   text-transform: uppercase;
   letter-spacing: 0.3rem;
 }
+
+@media screen and (max-width: 750px) {
+
+  /*FONTSIZES AND STYLES*/
+  h1 {
+    font-size: 5rem;
+    color: var(--text-heading);
+  }
+
+  h2 {
+    font-size: 2.8rem;
+    color: var(--text-heading);
+  }
+
+  h3 {
+    font-size: 2.2rem;
+    color: var(--text-heading);
+  }
+
+  p {
+    font-size: 1.4rem;
+  }
+}

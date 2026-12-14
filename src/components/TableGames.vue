@@ -74,4 +74,14 @@ td {
 .delete-game {
     cursor: pointer;
 }
+
+@media screen and (max-width: 750px) {
+    table {
+        font-size: 1.2rem;
+    }
+
+    thead {
+        font-size: 1.2rem;
+    }
+}
 </style>
