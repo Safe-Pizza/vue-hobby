@@ -8,15 +8,10 @@ const games = ref([]);
 const error = ref('');
 const loading = ref(true)
 
-console.log('1')
-
 async function loadData() {
-    console.log('3');
     try {
         loading.value = true;
         games.value = await fetchGames();
-        console.log(games.value);
-
     } catch (e) {
         console.error('5 fel' + e);
         error.value = `Något blev fel, ingen data kunde hämtas. Fel: ${e.message}`
@@ -26,26 +21,24 @@ async function loadData() {
 }
 
 async function deleteData(id) {
-  if (!confirm('Vill du verkligen radera?')) return
-  try {
-    await deleteGame(id)
-    games.value = games.value.filter((i) => i.id !== id)
-  } catch (e) {
-    error.value = 'Kunde inte radera. ' + e.message
-  }
+    if (!confirm('Vill du verkligen radera?')) return
+    try {
+        await deleteGame(id)
+        games.value = games.value.filter((i) => i.id !== id)
+    } catch (e) {
+        error.value = 'Kunde inte radera. ' + e.message
+    }
 }
 
 async function addData(newGame) {
-    console.log(newGame);
-  try {
-    const created = await createGame(newGame)
-    games.value.push(created)
-  } catch (e) {
-    error.value = 'Kunde inte spara. ' + e.message
-  }
+    try {
+        const created = await createGame(newGame)
+        games.value.push(created)
+    } catch (e) {
+        error.value = 'Kunde inte spara. ' + e.message
+    }
 }
 
-console.log('2');
 onMounted(loadData);
 
 </script>
@@ -65,7 +58,7 @@ onMounted(loadData);
         </section>
         <section>
             <h3>Lägg till spel</h3>
-            <FormGames @add="addData"/>
+            <FormGames @add="addData" />
         </section>
 
     </div>

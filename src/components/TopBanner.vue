@@ -6,6 +6,7 @@ defineProps({
 </script>
 
 <template>
+    <!-- TopBanner, tar emot titel och sökväg till bild-->
     <div class="banner">
         <img :src="image" alt="">
         <div class="banner-text">

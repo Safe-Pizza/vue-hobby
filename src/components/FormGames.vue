@@ -6,6 +6,7 @@ import { ThumbsDownIcon, ThumbsUpIcon } from '@lucide/vue';
 const emit = defineEmits(['add']);
 const errors = ref([]);
 
+//Reaktivt objekt för formulärinputs
 const formInputs = reactive({
     namn: '',
     plattform: '',
@@ -15,9 +16,11 @@ const formInputs = reactive({
     multiplayer: null
 });
 
+//Skicka objekt från formulär till SpelView för att skapa nytt spel i API
 function submit() {
-    errors.value = [];
+    errors.value = []; //Töm array för felmeddelande
 
+    //Kontroll av inputfält
     if (!formInputs.namn.trim()) {
         errors.value.push('Namn måste fyllas i')
     }
@@ -38,15 +41,21 @@ function submit() {
         errors.value.push('Fler än 1 spelare måste fyllas i')
     }
 
+    //Kontrollerar att inga fel finns kvar
     if (errors.value.length > 0) return;
 
+    //Skapar spel-objekt
     const newGame = { ...formInputs };
 
+    //Hanterar betyg, om är tomt eller null ta bort från objektet
     if (newGame.betyg === '' || newGame.betyg === null) {
         delete newGame.betyg
     };
 
+    //Skickar event till SpelView
     emit('add', { ...newGame });
+
+    //Töm formulär
     formInputs.namn = '',
         formInputs.plattform = '',
         formInputs.speltid_timmar = 0,
@@ -59,11 +68,12 @@ function submit() {
 </script>
 
 <template>
-    <ul v-if="errors" v-for="error in errors" class="error-msg">
+    <ul v-if="errors" v-for="error in errors" class="error-msg"><!-- Lista för felmeddelande om det finns -->
         <li>{{ error }}</li>
     </ul>
     <div class="form">
-        <form @submit.prevent="submit">
+        <form @submit.prevent="submit"> <!-- Formulär med event prevent default -->
+            <!-- FORMULÄRFÄLT -->
             <div>
                 <label for="namn">Namn</label>
                 <input id="namn" type="text" v-model="formInputs.namn" />
@@ -126,6 +136,7 @@ function submit() {
                     </label>
                 </fieldset>
             </div>
+            <!-- KNAPP FÖR SUBMIT AV FORMULÄR -->
             <Button buttonTitle="Lägg till" type="submit" />
         </form>
     </div>

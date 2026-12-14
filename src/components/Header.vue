@@ -6,15 +6,14 @@ import { computed } from 'vue';
 import bannerImg from '@/assets/images/banner.webp';
 
 const route = useRoute();
-const showBanner = computed(() => route.meta.banner === true);
+const showBanner = computed(() => route.meta.banner === true); //Computed<Bool> för om banner ska visas eller ej
 
 </script>
 
 <template>
     <header>
-        <TopBanner 
-        v-if="showBanner" title="Hobby" :image="bannerImg"
-        />
+        <!-- If-sats om TopBanner ska visas -->
+        <TopBanner v-if="showBanner" title="Hobby" :image="bannerImg" />
         <div class="container">
             <MainNav />
         </div>
