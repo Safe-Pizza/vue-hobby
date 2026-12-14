@@ -1,6 +1,6 @@
 <script setup>
 defineProps({
-    buttonTitle: { type: String, required: true }
+    buttonTitle: { type: String, required: true },
 })
 </script>
 <template>

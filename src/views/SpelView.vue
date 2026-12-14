@@ -1,4 +1,5 @@
 <script setup>
+import FormGames from '@/components/FormGames.vue';
 import TableGames from '@/components/TableGames.vue';
 import { fetchGames, createGame, deleteGame } from '@/services/api';
 import { ref, onMounted } from 'vue';
@@ -44,6 +45,7 @@ onMounted(loadData);
         </section>
         <section>
             <h3>Lägg till spel</h3>
+            <FormGames />
         </section>
 
     </div>
