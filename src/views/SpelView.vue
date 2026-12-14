@@ -46,18 +46,18 @@ onMounted(loadData);
 <template>
     <div class="container">
         <section>
-            <h2>Spel</h2>
+            <h1>Spel</h1>
             <p>Här kan du se alla inlagda spel, lägga till nya och ta bort spel.</p>
 
         </section>
         <section>
-            <h3>Mina spel</h3>
+            <h2>Mina spel</h2>
             <p v-if="loading">Laddar spelen...</p>
             <p v-else-if="error">{{ error }}</p>
             <TableGames v-else :games="games" @delete="deleteData" />
         </section>
         <section>
-            <h3>Lägg till spel</h3>
+            <h2>Lägg till spel</h2>
             <FormGames @add="addData" />
         </section>
 
