@@ -3,6 +3,7 @@ import { useRoute } from 'vue-router';
 import MainNav from './MainNav.vue';
 import TopBanner from './TopBanner.vue';
 import { computed } from 'vue';
+import bannerImg from '@/assets/images/banner.webp';
 
 const route = useRoute();
 const showBanner = computed(() => route.meta.banner === true);
@@ -12,7 +13,7 @@ const showBanner = computed(() => route.meta.banner === true);
 <template>
     <header>
         <TopBanner 
-        v-if="showBanner"
+        v-if="showBanner" title="Hobby" :image="bannerImg"
         />
         <div class="container">
             <MainNav />

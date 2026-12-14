@@ -1,12 +1,15 @@
 <script setup>
-
+defineProps({
+    title: { type: String, required: true },
+    image: { type: String, required: true },
+})
 </script>
 
 <template>
     <div class="banner">
-        <img src="../assets/images/banner.webp" alt="">
+        <img :src="image" alt="">
         <div class="banner-text">
-            <h1>Hobby</h1>
+            <h1>{{ title }}</h1>
         </div>
     </div>
 </template>
