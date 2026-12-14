@@ -1,39 +1,79 @@
 <script setup>
 import Button from './Button.vue';
-import { ref } from 'vue';
+import { reactive, ref } from 'vue';
 import { ThumbsDownIcon, ThumbsUpIcon } from '@lucide/vue';
 
-const namn = ref('');
+//const emit = defineEmits([add]);
+const errors = ref([]);
+
+const formInputs = reactive({
+    namn: '',
+    plattform: '',
+    speltid: 0,
+    betyg: 0,
+    fardigspelat: null,
+    multiplayer: null
+});
+
+/*const namn = ref('');
 const plattform = ref('');
 const speltid = ref(0);
 const betyg = ref(0);
 const fardigspelat = ref(false);
-const multiplayer = ref(null);
+const multiplayer = ref(null);*/
 
 function submit() {
-    console.log(namn.value + plattform.value + speltid.value + betyg.value + fardigspelat.value + multiplayer.value);
+    errors.value = [];
+
+    if (!formInputs.namn || !formInputs.plattform || !formInputs.speltid || !formInputs.fardigspelat || !formInputs.multiplayer) {
+        errors.value.push('Namn måste fyllas i')
+    }
+
+    if (!formInputs.plattform) {
+        errors.value.push('Plattform måste fyllas i')
+    }
+
+    if (!formInputs.speltid) {
+        errors.value.push('Speltid måste fyllas i')
+    }
+
+    if (formInputs.fardigspelat === null) {
+        errors.value.push('Färdigspelat måste fyllas i')
+    }
+
+    if (formInputs.multiplayer === null) {
+        errors.value.push('Fler än 1 spelare måste fyllas i')
+    }
+
+    if(errors.value.lenght > 0) return;
 }
 
 </script>
 
 <template>
+    <ul v-if="errors" v-for="error in errors" class="error-msg">
+        <li>{{ error }}</li>
+    </ul>
     <div class="form">
         <form @submit.prevent="submit">
             <div>
                 <label for="namn">Namn</label>
-                <input id="namn" type="text" v-model="namn" />
+                <input id="namn" type="text" v-model="formInputs.namn" />
             </div>
             <div>
                 <label for="plattform">Plattform</label>
-                <input id="plattform" type="text" v-model="plattform" />
+                <input id="plattform" type="text" v-model="formInputs.plattform" />
             </div>
             <div>
                 <label for="speltid_timmar">Speltid (timmar)</label>
-                <input id="speltid_timmar" type="number" v-model.number="speltid" />
+                <input id="speltid_timmar" type="number" v-model.number="formInputs.speltid" />
             </div>
             <div>
-                <label for="betyg">Betyg (1 = <component :is="ThumbsDownIcon" color="var(--false-color)" />, 10 = <component :is="ThumbsUpIcon" color="var(--true-color)" />)</label>
-                <select id="betyg" v-model="betyg">
+                <label for="betyg">Betyg (1 =
+                    <component :is="ThumbsDownIcon" color="var(--false-color)" />, 10 =
+                    <component :is="ThumbsUpIcon" color="var(--true-color)" />)
+                </label>
+                <select id="betyg" v-model="formInputs.betyg">
                     <option disabled value="">Välj betyg mellan 1-10</option>
                     <option :value="null">Ej spelat än</option>
                     <option :value="1">1</option>
@@ -53,12 +93,12 @@ function submit() {
                     <legend>Färdigspelat?</legend>
 
                     <label>
-                        <input type="radio" v-model="fardigspelat" :value="true" />
+                        <input type="radio" v-model="formInputs.fardigspelat" :value="true" />
                         Ja
                     </label>
 
                     <label>
-                        <input type="radio" v-model="fardigspelat" :value="false" />
+                        <input type="radio" v-model="formInputs.fardigspelat" :value="false" />
                         Nej
                     </label>
                 </fieldset>
@@ -68,12 +108,12 @@ function submit() {
                     <legend>För fler än 1 spelare?</legend>
 
                     <label>
-                        <input type="radio" v-model="multiplayer" :value="true" />
+                        <input type="radio" v-model="formInputs.multiplayer" :value="true" />
                         Ja
                     </label>
 
                     <label>
-                        <input type="radio" v-model="multiplayer" :value="false" />
+                        <input type="radio" v-model="formInputs.multiplayer" :value="false" />
                         Nej
                     </label>
                 </fieldset>
@@ -118,5 +158,10 @@ fieldset {
     border-radius: 5px;
     background-color: var(--bg-secondary);
     margin-bottom: 2rem;
+}
+
+.error-msg {
+    color: var(--false-color);
+    font-size: 1.6rem;
 }
 </style>
