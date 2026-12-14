@@ -3,6 +3,9 @@ import Button from './Button.vue';
 import { ref } from 'vue';
 import { ThumbsDownIcon, ThumbsUpIcon } from '@lucide/vue';
 
+const namn = ref('');
+const plattform = ref('');
+const speltid = ref(0);
 const betyg = ref(0);
 const fardigspelat = ref(false);
 const multiplayer = ref(null)
@@ -14,15 +17,15 @@ const multiplayer = ref(null)
         <form @submit.prevent="submit">
             <div>
                 <label for="namn">Namn</label>
-                <input id="namn" type="text" />
+                <input id="namn" type="text" v-model="namn" />
             </div>
             <div>
                 <label for="plattform">Plattform</label>
-                <input id="plattform" type="text" />
+                <input id="plattform" type="text" v-model="plattform" />
             </div>
             <div>
                 <label for="speltid_timmar">Speltid (timmar)</label>
-                <input id="speltid_timmar" type="number" />
+                <input id="speltid_timmar" type="number" v-model.number="speltid" />
             </div>
             <div>
                 <label for="betyg">Betyg (1 = <component :is="ThumbsDownIcon" color="var(--false-color)" />, 10 = <component :is="ThumbsUpIcon" color="var(--true-color)" />)</label>
