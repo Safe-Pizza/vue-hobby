@@ -3,14 +3,14 @@ import Button from './Button.vue';
 import { reactive, ref } from 'vue';
 import { ThumbsDownIcon, ThumbsUpIcon } from '@lucide/vue';
 
-//const emit = defineEmits([add]);
+const emit = defineEmits(['add']);
 const errors = ref([]);
 
 const formInputs = reactive({
     namn: '',
     plattform: '',
     speltid: 0,
-    betyg: 0,
+    betyg: '',
     fardigspelat: null,
     multiplayer: null
 });
@@ -25,16 +25,16 @@ const multiplayer = ref(null);*/
 function submit() {
     errors.value = [];
 
-    if (!formInputs.namn) {
+    if (!formInputs.namn.trim()) {
         errors.value.push('Namn måste fyllas i')
     }
 
-    if (!formInputs.plattform) {
+    if (!formInputs.plattform.trim()) {
         errors.value.push('Plattform måste fyllas i')
     }
 
-    if (!formInputs.speltid) {
-        errors.value.push('Speltid måste fyllas i')
+    if (formInputs.speltid < 0) {
+        errors.value.push('Speltid måste vara ett positivt heltal')
     }
 
     if (formInputs.fardigspelat === null) {
@@ -45,7 +45,23 @@ function submit() {
         errors.value.push('Fler än 1 spelare måste fyllas i')
     }
 
-    if(errors.value.lenght > 0) return;
+    if (errors.value.length > 0) return;
+
+    const newGame = { ...formInputs };
+
+    if(newGame.betyg === '' || newGame.betyg === null) {
+        delete newGame.betyg
+    };
+
+    console.log(newGame);
+   // emit('add', { ...formInputs });
+    formInputs.namn = '',
+        formInputs.plattform = '',
+        formInputs.speltid = 0,
+        formInputs.betyg = '',
+        formInputs.fardigspelat = null,
+        formInputs.multiplayer = null
+
 }
 
 </script>
@@ -66,7 +82,7 @@ function submit() {
             </div>
             <div>
                 <label for="speltid_timmar">Speltid (timmar)</label>
-                <input id="speltid_timmar" type="number" v-model.number="formInputs.speltid" />
+                <input id="speltid_timmar" type="number" v-model.number="formInputs.speltid" min="0" />
             </div>
             <div>
                 <label for="betyg">Betyg (1 =

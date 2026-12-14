@@ -35,6 +35,15 @@ async function deleteData(id) {
   }
 }
 
+async function addData(newGame) {
+  try {
+    const created = await createGame(newGame)
+    games.value.push(created)
+  } catch (e) {
+    error.value = 'Kunde inte spara. ' + e.message
+  }
+}
+
 console.log('2');
 onMounted(loadData);
 
@@ -55,7 +64,7 @@ onMounted(loadData);
         </section>
         <section>
             <h3>Lägg till spel</h3>
-            <FormGames />
+            <FormGames @add="addData"/>
         </section>
 
     </div>
