@@ -47,7 +47,7 @@ onMounted(loadData);
     <div class="container">
         <section>
             <h2>Spel</h2>
-            <p>Lite text om spel</p>
+            <p>Här kan du se alla inlagda spel, lägga till nya och ta bort spel.</p>
 
         </section>
         <section>
