@@ -42,6 +42,9 @@ onMounted(loadData);
             <p v-else-if="error">{{ error }}</p>
             <TableGames v-else :games="games" />
         </section>
+        <section>
+            <h3>Lägg till spel</h3>
+        </section>
 
     </div>
 </template>

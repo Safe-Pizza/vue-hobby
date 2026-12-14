@@ -19,6 +19,10 @@
   /* Ramar & Effekter */
   --border-subtle: rgba(92, 225, 230, 0.15);
   --glow-effect: 0 0 15px rgba(92, 225, 230, 0.35);
+
+  /*True & False färger*/
+  --true-color: #15F5BA;
+  --false-color: #FF5C7A;
 }
 
 body {
