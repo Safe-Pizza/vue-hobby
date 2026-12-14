@@ -10,6 +10,7 @@ const router = createRouter({
       path: '/',
       name: 'start',
       component: StartView,
+      meta: { banner: true },
     },
     {
       path: '/spel',

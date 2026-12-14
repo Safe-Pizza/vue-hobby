@@ -1,11 +1,19 @@
 <script setup>
+import { useRoute } from 'vue-router';
 import MainNav from './MainNav.vue';
 import TopBanner from './TopBanner.vue';
+import { computed } from 'vue';
+
+const route = useRoute();
+const showBanner = computed(() => route.meta.banner === true);
+
 </script>
 
 <template>
     <header>
-        <TopBanner />
+        <TopBanner 
+        v-if="showBanner"
+        />
         <div class="container">
             <MainNav />
         </div>
