@@ -25,7 +25,7 @@ const multiplayer = ref(null);*/
 function submit() {
     errors.value = [];
 
-    if (!formInputs.namn || !formInputs.plattform || !formInputs.speltid || !formInputs.fardigspelat || !formInputs.multiplayer) {
+    if (!formInputs.namn) {
         errors.value.push('Namn måste fyllas i')
     }
 
