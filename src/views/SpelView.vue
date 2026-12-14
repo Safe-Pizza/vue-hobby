@@ -1,11 +1,46 @@
 <script setup>
+import { fetchGames, createGame, deleteGame } from '@/services/api';
+import { ref, onMounted } from 'vue';
+
+const games = ref([]);
+const error = ref('');
+const loading = ref(true)
+
+console.log('1')
+
+async function loadData() {
+    console.log('3');
+    try {
+        loading.value = true;
+        games.value = await fetchGames();
+        console.log('4');
+
+    } catch (e) {
+        console.error('5 fel' + e);
+        error.value = `Något blev fel, ingen data kunde hämtas. Fel: ${e.message}`
+    } finally {
+        loading.value = false
+    }
+}
+
+console.log('2');
+onMounted(loadData);
 
 </script>
 
 <template>
     <div class="container">
-        <h2>Spel</h2>
-        <p>Lite text om spel</p>
+        <section>
+            <h2>Spel</h2>
+            <p>Lite text om spel</p>
+
+        </section>
+        <section>
+            <h3>Mina spel</h3>
+            <p v-if="loading">Laddar spelen...</p>
+            <p v-else-if="error">{{ error }}</p>
+            <table v-else>Formuläret</table>
+        </section>
 
     </div>
 </template>
