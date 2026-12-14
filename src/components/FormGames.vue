@@ -8,7 +8,11 @@ const plattform = ref('');
 const speltid = ref(0);
 const betyg = ref(0);
 const fardigspelat = ref(false);
-const multiplayer = ref(null)
+const multiplayer = ref(null);
+
+function submit() {
+    console.log(namn.value + plattform.value + speltid.value + betyg.value + fardigspelat.value + multiplayer.value);
+}
 
 </script>
 
@@ -31,6 +35,7 @@ const multiplayer = ref(null)
                 <label for="betyg">Betyg (1 = <component :is="ThumbsDownIcon" color="var(--false-color)" />, 10 = <component :is="ThumbsUpIcon" color="var(--true-color)" />)</label>
                 <select id="betyg" v-model="betyg">
                     <option disabled value="">Välj betyg mellan 1-10</option>
+                    <option :value="null">Ej spelat än</option>
                     <option :value="1">1</option>
                     <option :value="2">2</option>
                     <option :value="3">3</option>
@@ -73,7 +78,7 @@ const multiplayer = ref(null)
                     </label>
                 </fieldset>
             </div>
-            <Button buttonTitle="Lägg till" />
+            <Button buttonTitle="Lägg till" type="submit" />
         </form>
     </div>
 </template>
