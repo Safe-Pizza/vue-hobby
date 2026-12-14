@@ -2,6 +2,7 @@
 Detta är en laborationsuppgift i _Webbutvecklingsprogrammet_ på Mittuniversitetet.
 
 ## Redovisning
+[Min webbplats](https://vue-hobby.netlify.app/)
 
 ## Uppgift
 Skapa en Single Page Application (SPA) med Vue.JS som presenterar fritidsintresset från REST-webbtjänsten skapad i tidigare laboration.
