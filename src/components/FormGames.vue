@@ -9,18 +9,11 @@ const errors = ref([]);
 const formInputs = reactive({
     namn: '',
     plattform: '',
-    speltid: 0,
+    speltid_timmar: 0,
     betyg: '',
     fardigspelat: null,
     multiplayer: null
 });
-
-/*const namn = ref('');
-const plattform = ref('');
-const speltid = ref(0);
-const betyg = ref(0);
-const fardigspelat = ref(false);
-const multiplayer = ref(null);*/
 
 function submit() {
     errors.value = [];
@@ -33,7 +26,7 @@ function submit() {
         errors.value.push('Plattform måste fyllas i')
     }
 
-    if (formInputs.speltid < 0) {
+    if (formInputs.speltid_timmar < 0) {
         errors.value.push('Speltid måste vara ett positivt heltal')
     }
 
@@ -56,7 +49,7 @@ function submit() {
     emit('add', { ...newGame });
     formInputs.namn = '',
         formInputs.plattform = '',
-        formInputs.speltid = 0,
+        formInputs.speltid_timmar = 0,
         formInputs.betyg = '',
         formInputs.fardigspelat = null,
         formInputs.multiplayer = null
@@ -81,7 +74,7 @@ function submit() {
             </div>
             <div>
                 <label for="speltid_timmar">Speltid (timmar)</label>
-                <input id="speltid_timmar" type="number" v-model.number="formInputs.speltid" min="0" />
+                <input id="speltid_timmar" type="number" v-model.number="formInputs.speltid_timmar" min="0" />
             </div>
             <div>
                 <label for="betyg">Betyg (1 =

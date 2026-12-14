@@ -2,7 +2,6 @@ const apiUrl = 'https://spel-api.onrender.com/api';
 
 //Anropa API med options som argument
 async function apiRequest(path, options = {}) {
-    console.log(`${apiUrl}/${path}`);
     const response = await fetch(`${apiUrl}/${path}`, {
         headers: { 'Content-Type': 'application/json' },
         ...options,

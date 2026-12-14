@@ -36,6 +36,7 @@ async function deleteData(id) {
 }
 
 async function addData(newGame) {
+    console.log(newGame);
   try {
     const created = await createGame(newGame)
     games.value.push(created)
