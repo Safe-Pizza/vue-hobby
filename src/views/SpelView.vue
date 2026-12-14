@@ -25,6 +25,16 @@ async function loadData() {
     }
 }
 
+async function deleteData(id) {
+  if (!confirm('Vill du verkligen radera?')) return
+  try {
+    await deleteGame(id)
+    games.value = games.value.filter((i) => i.id !== id)
+  } catch (e) {
+    error.value = 'Kunde inte radera. ' + e.message
+  }
+}
+
 console.log('2');
 onMounted(loadData);
 
@@ -41,7 +51,7 @@ onMounted(loadData);
             <h3>Mina spel</h3>
             <p v-if="loading">Laddar spelen...</p>
             <p v-else-if="error">{{ error }}</p>
-            <TableGames v-else :games="games" />
+            <TableGames v-else :games="games" @delete="deleteData" />
         </section>
         <section>
             <h3>Lägg till spel</h3>

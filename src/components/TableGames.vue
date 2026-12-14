@@ -1,5 +1,6 @@
 <script setup>
-defineProps({ games: { type: Array, default: () => [] } })
+defineProps({ games: { type: Array, default: () => [] } });
+defineEmits(['delete']);
 
 import { User, Users, Check, X, Trash } from '@lucide/vue';
 </script>
@@ -35,8 +36,8 @@ import { User, Users, Check, X, Trash } from '@lucide/vue';
                         :size="24" 
                         color="var(--accent-secondary)" />
                     </td>
-                    <td class="center">
-                        <component 
+                    <td class="delete-game center">
+                        <component @click="$emit('delete', game.id)"
                         :is="Trash"
                         :size="24"
                         />
@@ -74,5 +75,9 @@ td {
 
 .center {
     text-align: center;
+}
+
+.delete-game {
+    cursor: pointer;
 }
 </style>
