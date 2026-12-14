@@ -49,12 +49,11 @@ function submit() {
 
     const newGame = { ...formInputs };
 
-    if(newGame.betyg === '' || newGame.betyg === null) {
+    if (newGame.betyg === '' || newGame.betyg === null) {
         delete newGame.betyg
     };
 
-    console.log(newGame);
-   // emit('add', { ...formInputs });
+    emit('add', { ...newGame });
     formInputs.namn = '',
         formInputs.plattform = '',
         formInputs.speltid = 0,
